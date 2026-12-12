@@ -1,0 +1,15 @@
+# Background importer. Install alongside bamf.service (see README).
+
+[Unit]
+Description=BAMF import worker
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Programming/bamf
+# Environment=BAMF_MUSIC_ROOT=%h/music
+ExecStart=%h/Programming/bamf/.venv/bin/python3 -m bamf.worker
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

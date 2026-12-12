@@ -1,0 +1,9 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# left over from the bash version
+queue/
+processing/
+logs/
