@@ -1,0 +1,23 @@
+# place in ~/.config/systemd/user
+
+[Unit]
+Description=BAMF Streamlit importer
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Programming/bamf
+ExecStart=%h/Programming/bamf/.venv/bin/python3 -m streamlit run %h/Programming/bamf/app.py \
+  --server.address= 100.69.226.6 \
+  --server.port=8501 \
+  # very aware this has my tailscale IP for this server available to the public. I simply do not care and have my tailnet locked down anyway, good luck trying to get into it!
+  --server.headless=true \
+  --server.maxUploadSize=2048
+  --server.enableCORS=false \
+  --server.enableXsrfProtection=true
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
+
